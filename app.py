@@ -1,3 +1,4 @@
+from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -14,7 +15,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-with open("birthday-invite.html", "r", encoding="utf-8") as f:
-    html_code = f.read()
+html_file = Path(__file__).parent / "birthday-invite.html"
+html_code = html_file.read_text(encoding="utf-8")
 
 components.html(html_code, height=950, scrolling=True)
